@@ -141,7 +141,7 @@ private:
   std::priority_queue<typename Container::value_type, Container, StableComparator> queue_
   RCPPUTILS_TSA_GUARDED_BY(queue_mutex_);
 
-  size_t insert_sequence_number_{0} RCPPUTILS_TSA_GUARDED_BY(queue_mutex_);
+  size_t insert_sequence_number_ RCPPUTILS_TSA_GUARDED_BY(queue_mutex_) {0};
 };
 
 #endif  // ROSBAG2_TRANSPORT__LOCKED_PRIORITY_QUEUE_HPP_
